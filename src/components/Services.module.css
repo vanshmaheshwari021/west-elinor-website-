@@ -1,0 +1,100 @@
+.servicesSection {
+  background: var(--color-surface);
+  position: relative;
+}
+
+.cardWrapper {
+  perspective: 1000px;
+  cursor: pointer;
+  display: block; /* Since we're making it a Link */
+  text-decoration: none;
+}
+
+.card {
+  background: var(--color-background);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem 2rem;
+  transition: box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 1;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-primary-light), transparent);
+  opacity: 0;
+  transition: var(--transition);
+  z-index: -1;
+}
+
+.cardWrapper:hover .card {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  border-color: var(--color-primary);
+}
+
+.cardWrapper:hover .card::before {
+  opacity: 1;
+}
+
+.iconWrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  border: 1px solid var(--glass-border);
+  transition: var(--transition);
+  transform: translateZ(30px); /* 3D pop effect inside card */
+}
+
+.cardWrapper:hover .iconWrapper {
+  background: var(--color-primary);
+  color: white;
+  transform: translateZ(40px) scale(1.1);
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  transform: translateZ(20px);
+}
+
+.cardDescription {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  transform: translateZ(10px);
+}
+
+.learnMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-top: auto;
+  transform: translateZ(20px);
+}
+
+.learnMoreIcon {
+  transition: var(--transition);
+}
+
+.cardWrapper:hover .learnMoreIcon {
+  transform: translateX(5px);
+}
